@@ -12,6 +12,7 @@
       --bg: #faf7f2;
       --card: #ffffff;
       --primary: #265345;
+      --primary-dark: #1a3b31;
       --primary-light: #e6f1ed;
       --accent: #d46a4e;
       --accent-light: #fbeae5;
@@ -37,12 +38,12 @@
       padding-bottom: 60px;
     }
 
-    /* Top Header */
+    /* Sticky Topbar */
     .topbar {
       background: rgba(255,255,255,0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 22px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -50,40 +51,52 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.03);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--primary);
     }
 
-    .brand-badge {
-      background: var(--gold-light);
-      color: #8c6223;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.72rem;
+    .progress-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
       font-weight: 800;
-      padding: 4px 10px;
+      color: var(--primary);
+    }
+
+    .track {
+      width: 120px;
+      height: 10px;
+      background: #e2e8f0;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.4s ease;
     }
 
     .back-link {
       text-decoration: none;
       color: var(--primary);
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       background: var(--primary-light);
-      padding: 8px 14px;
-      border-radius: 12px;
+      padding: 7px 13px;
+      border-radius: 10px;
       transition: all 0.2s;
     }
 
@@ -91,784 +104,836 @@
 
     .container {
       max-width: 980px;
-      margin: 28px auto 0;
-      padding: 0 18px;
+      margin: 24px auto 0;
+      padding: 0 16px;
     }
 
-    /* Hero Banner */
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #265345 0%, #1b3d33 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #fff;
-      border-radius: 28px;
-      padding: 32px 28px;
-      box-shadow: 0 16px 36px rgba(38, 83, 69, 0.22);
-      margin-bottom: 24px;
+      border-radius: 26px;
+      padding: 26px 28px;
+      box-shadow: 0 14px 32px rgba(38, 83, 69, 0.2);
+      margin-bottom: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 16px;
     }
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.95rem;
-      margin-bottom: 8px;
+      font-size: 1.75rem;
+      margin-bottom: 6px;
     }
 
     .hero p {
       color: rgba(255,255,255,0.88);
       max-width: 600px;
-      line-height: 1.55;
-      font-size: 0.98rem;
+      line-height: 1.5;
+      font-size: 0.94rem;
     }
 
-    .prof-badge {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 20px;
-      padding: 14px 18px;
+    .hero-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
+      padding: 12px 16px;
       text-align: center;
-      min-width: 170px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
-    .prof-badge .emoji { font-size: 2.2rem; display: block; margin-bottom: 4px; }
-    .prof-badge strong { font-size: 0.92rem; display: block; }
-    .prof-badge span { font-size: 0.78rem; color: #fde68a; }
+    .hero-badge span { display: block; font-size: 1.6rem; margin-bottom: 2px; }
 
-    /* 10-Day Schedule Strip */
+    /* 10-Day Selector Grid */
     .schedule-card {
       background: var(--card);
-      border-radius: 24px;
-      padding: 20px 22px;
+      border-radius: 22px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .schedule-card h2 {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--primary);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .days-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     @media (max-width: 780px) { .days-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .day-pill {
-      border-radius: 14px;
-      padding: 10px 12px;
+    .day-btn {
+      text-align: left;
+      border-radius: 13px;
+      padding: 10px 11px;
       border: 1.5px solid var(--border);
       background: #f8fafc;
-      font-size: 0.82rem;
-      transition: all 0.2s;
-    }
-
-    .day-pill strong { display: block; font-size: 0.78rem; color: var(--muted); }
-    .day-pill span { font-weight: 800; color: var(--text); }
-
-    .day-pill.unlocked {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .day-pill.unlocked strong { color: var(--primary); }
-    .day-pill.locked { opacity: 0.62; }
-
-    /* Main Mode Tabs */
-    .mode-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .mode-btn {
-      flex: 1;
-      min-width: 190px;
-      border: 2px solid var(--border);
-      background: #fff;
-      color: var(--text);
       font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 0.94rem;
-      padding: 14px 18px;
-      border-radius: 16px;
       cursor: pointer;
-      transition: all 0.25s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      transition: all 0.2s;
+      position: relative;
     }
 
-    .mode-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .day-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
 
-    .mode-btn.active {
+    .day-btn.active {
       background: var(--primary);
-      color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 8px 20px rgba(38, 83, 69, 0.2);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(38, 83, 69, 0.22);
     }
 
-    .panel { display: none; animation: fadeIn 0.3s ease; }
-    .panel.active { display: block; }
+    .day-btn.done:not(.active) {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .day-btn strong {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .day-btn.active strong { color: #fde68a; }
+    .day-btn.done:not(.active) strong { color: var(--success); }
+
+    .day-btn span {
+      display: block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1.25;
+    }
+
+    /* Lesson Workspace */
+    .workspace {
+      background: var(--card);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.28s ease;
+    }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Lesson Card */
-    .lesson-card {
-      background: var(--card);
-      border-radius: 26px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .page-indicator {
+    .lesson-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
     }
 
-    .page-badge {
+    .day-tag {
+      display: inline-block;
       background: var(--accent-light);
       color: var(--accent);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 5px 14px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 4px 12px;
       border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    .lesson-page { display: none; animation: fadeIn 0.3s ease; }
-    .lesson-page.active { display: block; }
-
-    .lesson-page h3 {
+    .lesson-header h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       color: var(--primary);
+    }
+
+    .step-box {
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      border: 1.5px solid var(--border);
+      background: #fafbfc;
+    }
+
+    .step-box.grammar {
+      background: var(--gold-light);
+      border-color: rgba(201, 150, 73, 0.35);
+      border-left: 5px solid var(--gold);
+    }
+
+    .step-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-box.grammar .step-title { color: #8c6223; }
+
+    .grammar-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #3a2e1d;
       margin-bottom: 12px;
     }
 
-    .lesson-page p {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: #334155;
-      margin-bottom: 14px;
-    }
-
-    .tip-box {
-      background: var(--gold-light);
-      border-left: 5px solid var(--gold);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin: 18px 0;
-    }
-
-    .tip-box strong { color: #8c6223; display: block; margin-bottom: 4px; }
-
-    .vocab-table {
+    .examples-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 18px 0;
-      border-radius: 16px;
+      background: #fff;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(201, 150, 73, 0.28);
     }
 
-    .vocab-table th {
-      background: var(--primary-light);
-      color: var(--primary);
+    .examples-table th {
+      background: rgba(201, 150, 73, 0.14);
+      color: #7a541a;
       text-align: left;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 9px 12px;
+      font-size: 0.8rem;
     }
 
-    .vocab-table td {
-      padding: 12px 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.94rem;
+    .examples-table td {
+      padding: 9px 12px;
+      border-top: 1px solid #f0e6d2;
+      font-size: 0.9rem;
     }
 
-    .vocab-table tr:nth-child(even) td { background: #fafbfc; }
-
-    .sound-tag {
+    .sound {
       display: inline-block;
       background: #eef2ff;
       color: #3730a3;
+      font-size: 0.78rem;
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 2px 8px;
-      border-radius: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
-    .lesson-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: none;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 0.94rem;
-      padding: 12px 22px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #1c3f34; transform: translateY(-2px); }
-
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-2px); }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-    /* Quiz Styling */
+    /* Quiz */
     .quiz-item {
-      background: #f8fafc;
+      background: #fff;
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
     .quiz-q {
       font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 12px;
-      color: var(--text);
+      font-size: 0.94rem;
+      margin-bottom: 10px;
     }
 
-    .options-grid {
+    .opts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
-    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .opts-grid { grid-template-columns: 1fr; } }
 
     .opt-btn {
       text-align: left;
-      background: #fff;
+      background: #f8fafc;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
+      border-radius: 10px;
+      padding: 9px 12px;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.18s;
     }
 
     .opt-btn:hover { border-color: var(--primary); background: var(--primary-light); }
     .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
     .opt-btn.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
 
-    .feedback {
-      margin-top: 10px;
-      font-size: 0.88rem;
+    .fb {
+      margin-top: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
       display: none;
     }
+    .fb.show { display: block; }
 
-    .feedback.show { display: block; }
-
-    .score-banner {
-      background: linear-gradient(135deg, #e7f7ee 0%, #f0f9ff 100%);
-      border: 2px solid var(--success);
-      border-radius: 20px;
-      padding: 20px;
-      text-align: center;
-      margin-top: 20px;
-      display: none;
-    }
-
-    .score-banner.show { display: block; }
-
-    /* Writing Practice */
-    .write-box {
-      background: #f8fafc;
+    /* Writing */
+    .write-item {
+      background: #fff;
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
-    .write-box label {
+    .write-item label {
       display: block;
       font-weight: 800;
+      font-size: 0.92rem;
       margin-bottom: 8px;
       color: var(--primary);
     }
 
-    .write-box input {
+    .write-item input, .write-item textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       font-family: 'Nunito', sans-serif;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
     }
 
-    .write-box input:focus { outline: none; border-color: var(--primary); }
+    .write-item input:focus, .write-item textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
 
-    .model-answer {
+    .btn-mini {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .btn-mini:hover { color: var(--primary); border-color: var(--primary); }
+
+    .model-ans {
       display: none;
+      margin-top: 8px;
       background: var(--success-bg);
       color: var(--success);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
     }
 
-    .model-answer.show { display: block; }
+    .model-ans.show { display: block; }
+
+    /* Footer Actions */
+    .actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-2px); }
+
+    .btn-done { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 22px;
+      right: 22px;
       background: var(--text);
       color: #fff;
-      padding: 12px 20px;
-      border-radius: 14px;
+      padding: 11px 18px;
+      border-radius: 12px;
       font-weight: 800;
+      font-size: 0.88rem;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       transition: all 0.3s;
       pointer-events: none;
       z-index: 200;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="brand">
-    🇧🇷 Portugiesisch mit Professor Alexandre 🇦🇹
-    <span class="brand-badge">10-Tage-Challenge</span>
+  <div class="brand">🇧🇷 Portugiesisch mit Professor Alexandre 🇦🇹</div>
+  <div class="progress-mini">
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <span id="progressLabel">0 / 10 Tage</span>
   </div>
-  <a href="index.html" class="back-link">← Zurück zur Liebesbrief-Seite</a>
+  <a href="index.html" class="back-link">← Portal</a>
 </div>
 
 <div class="container">
-
-  <!-- Hero -->
   <section class="hero">
     <div>
-      <h1>Servus, meine Liebe! ❤️</h1>
-      <p>Willkommen in deinem persönlichen Portugiesisch-Kurs — erklärt auf Österreichisch, ganz ohne Englisch! Jeden Tag eine kleine, liebevolle Lektion, echte Aussprache-Tipps und ein kurzes Quiz.</p>
+      <h1>10-Tage-Alltags-Challenge ❤️</h1>
+      <p>Alle 10 Tage sind direkt freigeschaltet! Jeder Tag dauert nur 5–7 Minuten: <strong>kurze Grammatik-Regel</strong> + <strong>Quiz</strong> + <strong>Schreib-Übung</strong> (im Feld oder einfach auf Papier!).</p>
     </div>
-    <div class="prof-badge">
-      <span class="emoji">👨🏻‍🏫</span>
-      <strong>Professor Alexandre</strong>
-      <span>Tag 1 • Test-Version</span>
+    <div class="hero-badge">
+      <span>👨🏻‍🏫</span>
+      100% auf Österreichisch<br>Kein Englisch nötig!
     </div>
   </section>
 
-  <!-- 10-Day Schedule -->
+  <!-- 10-Day Unlocked Grid -->
   <section class="schedule-card">
-    <h2>🗓️ Dein 10-Tage-Lernplan (Klick auf Tag 1!)</h2>
-    <div class="days-grid">
-      <div class="day-pill unlocked" onclick="switchMode('lessonPanel')"><strong>Tag 1 • Aktiv ✅</strong><span>Begrüßungen & Aussprache</span></div>
-      <div class="day-pill locked"><strong>Tag 2 • Bald 🔒</strong><span>Kaffee & Essen</span></div>
-      <div class="day-pill locked"><strong>Tag 3 • Bald 🔒</strong><span>Woher wir kommen</span></div>
-      <div class="day-pill locked"><strong>Tag 4 • Bald 🔒</strong><span>Arbeit & Alltag</span></div>
-      <div class="day-pill locked"><strong>Tag 5 • Bald 🔒</strong><span>Zahlen & Alter</span></div>
-      <div class="day-pill locked"><strong>Tag 6 • Bald 🔒</strong><span>Familie</span></div>
-      <div class="day-pill locked"><strong>Tag 7 • Bald 🔒</strong><span>Wichtige Verben</span></div>
-      <div class="day-pill locked"><strong>Tag 8 • Bald 🔒</strong><span>Gefühle & Liebe</span></div>
-      <div class="day-pill locked"><strong>Tag 9 • Bald 🔒</strong><span>Video-Call Sätze</span></div>
-      <div class="day-pill locked"><strong>Tag 10 • Bald 🔒</strong><span>Mini-Gespräch</span></div>
-    </div>
+    <h2>🗓️ Wähle deinen Tag (Alle 10 Tage offen!)</h2>
+    <div class="days-grid" id="daysGrid"></div>
   </section>
 
-  <!-- Mode Switcher -->
-  <div class="mode-tabs">
-    <button class="mode-btn active" data-target="lessonPanel" onclick="switchMode('lessonPanel')">📖 Lektion 1 (4 Seiten)</button>
-    <button class="mode-btn" data-target="quizPanel" onclick="switchMode('quizPanel')">🧩 Mini-Quiz (10 Fragen)</button>
-    <button class="mode-btn" data-target="writePanel" onclick="switchMode('writePanel')">✍️ Schreib-Übung (3 Sätze)</button>
-  </div>
-
-  <!-- ==================== LEKTION 1 (4 PAGES) ==================== -->
-  <section class="panel active" id="lessonPanel">
-    <div class="lesson-card">
-      <div class="page-indicator">
-        <span class="page-badge" id="pageCounter">Seite 1 von 4</span>
-        <span style="font-size:0.86rem; font-weight:700; color:var(--muted);">Tag 1: Begrüßungen & die Geheimnisse der Aussprache</span>
-      </div>
-
-      <!-- Page 1 -->
-      <div class="lesson-page active" id="lp1">
-        <h3>1. Servus & Olá! — Wie man sich in Brasilien wirklich begrüßt</h3>
-        <p>In klassischen Sprachkursen lernt man oft sehr steife Sätze wie <em>"Como vai você?"</em>. In der Realität sagt das in Brasilien fast niemand zu Freunden oder zur Familie! Genau wie wir in Österreich eher <strong>„Wia geht’s da?“</strong> statt „Wie befinden Sie sich?“ sagen, ist das brasilianische Portugiesisch super herzlich und locker.</p>
-
-        <table class="vocab-table">
-          <thead>
-            <tr>
-              <th>🇧🇷 Portugiesisch</th>
-              <th>🗣️ So klingt es (Österr. Lautschrift)</th>
-              <th>🇦🇹 Auf Österreichisch</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Oi! / Olá!</strong></td>
-              <td><span class="sound-tag">Oj! / O-lá!</span></td>
-              <td>Servus! / Hi! / Griaß di!</td>
-            </tr>
-            <tr>
-              <td><strong>Bom dia!</strong></td>
-              <td><span class="sound-tag">Bong dschia!</span></td>
-              <td>Guatn Morgn!</td>
-            </tr>
-            <tr>
-              <td><strong>Boa tarde!</strong></td>
-              <td><span class="sound-tag">Boa tardschi!</span></td>
-              <td>Guatn Nochmittog!</td>
-            </tr>
-            <tr>
-              <td><strong>Boa noite!</strong></td>
-              <td><span class="sound-tag">Boa noitschi!</span></td>
-              <td>Guatn Obnd! / Guade Nocht!</td>
-            </tr>
-            <tr>
-              <td><strong>Tudo bem?</strong></td>
-              <td><span class="sound-tag">Tudu beng?</span></td>
-              <td>Ois guat? / Wia geht’s da?</td>
-            </tr>
-            <tr>
-              <td><strong>Obrigado / Obrigada</strong></td>
-              <td><span class="sound-tag">Obri-gadu / Obri-gada</span></td>
-              <td>Daunk da! (Du sagst immer <em>Obrigad<strong>a</strong></em>!)</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="tip-box">
-          <strong>💡 Geheimtipp von Professor Alexandre:</strong>
-          Warum sagst du <em>Obrigada</em> mit <strong>-a</strong> und ich <em>Obrigado</em> mit <strong>-o</strong>? Weil das Wort eigentlich „ich bin dir verpflichtet / dankbar“ bedeutet — und das richtet sich nach dem <strong>eigenen</strong> Geschlecht! Du als Frau sagst also immer <strong>Obrigada</strong>.
-        </div>
-      </div>
-
-      <!-- Page 2 -->
-      <div class="lesson-page" id="lp2">
-        <h3>2. Die 4 goldenen Aussprache-Geheimnisse Brasiliens</h3>
-        <p>Wenn man Portugiesisch nur liest, klingt es im Kopf oft ganz anders als wenn wir es sprechen. Wenn du diese <strong>4 kleinen Regeln</strong> kennst, verstehst du mich sofort viel leichter und klingst direkt wie eine echte Brasilianerin:</p>
-
-        <table class="vocab-table">
-          <thead>
-            <tr>
-              <th>Regel</th>
-              <th>Beispiel</th>
-              <th>So sprichst du es aus</th>
-              <th>Warum? (Auf Österreichisch)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>D + i / T + i</strong></td>
-              <td><em>Bom dia / Boa noite</em></td>
-              <td><span class="sound-tag">Bong dschia / Boa noitschi</span></td>
-              <td>In Brasilien werden <strong>di</strong> und <strong>ti</strong> weich wie „dschi“ und „tschi“ gesprochen!</td>
-            </tr>
-            <tr>
-              <td><strong>L am Wortende</strong></td>
-              <td><em>Brasil / Sol</em></td>
-              <td><span class="sound-tag">Brasiu / Sou</span></td>
-              <td>Ein <strong>L</strong> am Ende klingt bei uns fast genau wie ein kurzes <strong>U</strong>.</td>
-            </tr>
-            <tr>
-              <td><strong>R am Wortanfang</strong></td>
-              <td><em>Rio / Rua</em></td>
-              <td><span class="sound-tag">Hio / Hua</span></td>
-              <td>Das erste <strong>R</strong> (oder doppelte <strong>RR</strong>) klingt weich wie ein <strong>H</strong> in „Haus“!</td>
-            </tr>
-            <tr>
-              <td><strong>Nasales „ão“</strong></td>
-              <td><em>Não / Pão</em></td>
-              <td><span class="sound-tag">Nãu / Pãu</span></td>
-              <td>Sprich „au“ leicht durch die Nase — genau wie in vielen österreichischen Dialektwörtern!</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="tip-box">
-          <strong>🇦🇹 Warum du als Österreicherin einen Riesenvorteil hast:</strong>
-          Leute, die nur Hochdeutsch sprechen, haben oft eine sehr „harte“ Sprachmelodie. Dein österreichischer Dialekt ist viel weicher, gesungener und hat viele offene Vokale — genau wie brasilianisches Portugiesisch!
-        </div>
-      </div>
-
-      <!-- Page 3 -->
-      <div class="lesson-page" id="lp3">
-        <h3>3. Die süßeste Brücke: -inho/-inha vs. -erl/-al!</h3>
-        <p>Das ist wahrscheinlich die schönste Gemeinsamkeit zwischen Brasilien und Österreich! Im Hochdeutschen benutzt man Verkleinerungsformen eher selten — aber bei euch in Österreich hängt man fast überall ein liebes <strong>-erl</strong> oder <strong>-al</strong> dran, und bei uns in Brasilien ein <strong>-inho</strong> (männlich) oder <strong>-inha</strong> (weiblich).</p>
-
-        <table class="vocab-table">
-          <thead>
-            <tr>
-              <th>Normales Wort</th>
-              <th>🇧🇷 Brasilianisch (lieb)</th>
-              <th>🇦🇹 Österreichisch (lieb)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Café (Kaffee)</td>
-              <td><strong>Cafezinho</strong> <span class="sound-tag">Kafesinhju</span></td>
-              <td>A <strong>Kaffetscherl</strong></td>
-            </tr>
-            <tr>
-              <td>Pão (Brot)</td>
-              <td><strong>Pãozinho</strong> <span class="sound-tag">Pãusinhju</span></td>
-              <td>A <strong>Brotal / Semmal</strong></td>
-            </tr>
-            <tr>
-              <td>Pouco (wenig)</td>
-              <td><strong>Pouquinho</strong> <span class="sound-tag">Poukinhju</span></td>
-              <td>A <strong>bissal</strong></td>
-            </tr>
-            <tr>
-              <td>Amor (Liebe)</td>
-              <td><strong>Amorzinho</strong> <span class="sound-tag">Amorsinhju</span></td>
-              <td>Mei <strong>Schatzal</strong></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="tip-box">
-          <strong>💡 Warum machen wir das?</strong>
-          In beiden Kulturen bedeutet die Verniedlichung nicht unbedingt, dass etwas „klein“ ist — sondern dass es <strong>gemütlich, liebevoll und herzlich</strong> gemeint ist. Ein „Cafezinho“ ist also eine Einladung zum Quatschen und Wohlfühlen!
-        </div>
-      </div>
-
-      <!-- Page 4 -->
-      <div class="lesson-page" id="lp4">
-        <h3>4. Dein Spickzettel für Tag 1 (Zusammenfassung)</h3>
-        <p>Schau dir diese 4 Sätze kurz an — genau die brauchst du gleich für das Mini-Quiz und die Schreib-Übung:</p>
-
-        <table class="vocab-table">
-          <thead>
-            <tr>
-              <th>🇧🇷 Portugiesisch</th>
-              <th>🇦🇹 Österreichisch</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Bom dia, tudo bem?</strong></td><td>Guatn Morgn, ois guat bei dir?</td></tr>
-            <tr><td><strong>Muito obrigada!</strong></td><td>Vüin Daunk!</td></tr>
-            <tr><td><strong>De nada!</strong></td><td>Bitte / Gern gschegn!</td></tr>
-            <tr><td><strong>Com licença / Desculpa</strong></td><td>Entschuidigung!</td></tr>
-            <tr><td><strong>Eu sou da Áustria.</strong></td><td>I bin aus Österreich.</td></tr>
-            <tr><td><strong>Eu te amo, meu amor.</strong></td><td>I hob di lieb, mei Schatz.</td></tr>
-          </tbody>
-        </table>
-
-        <div class="tip-box" style="background:var(--primary-light); border-color:var(--primary);">
-          <strong style="color:var(--primary);">🎉 Stark gemacht, meine Liebe!</strong>
-          Du hast alle 4 Seiten von Tag 1 geschafft. Klick jetzt unten auf <strong>„Weiter zum Mini-Quiz“</strong> und probier die 10 lustigen Fragen aus!
-        </div>
-      </div>
-
-      <!-- Page Navigation Buttons -->
-      <div class="lesson-nav">
-        <button class="btn btn-outline" id="prevPageBtn" onclick="changeLessonPage(-1)" disabled>← Vorherige Seite</button>
-        <button class="btn btn-primary" id="nextPageBtn" onclick="changeLessonPage(1)">Nächste Seite →</button>
-        <button class="btn btn-accent" id="goQuizBtn" style="display:none;" onclick="switchMode('quizPanel')">Weiter zum Mini-Quiz (10 Fragen) →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== QUIZ PANEL (10 QUESTIONS) ==================== -->
-  <section class="panel" id="quizPanel">
-    <div class="lesson-card">
-      <div class="page-indicator">
-        <span class="page-badge">🧩 Aktivität 1</span>
-        <span style="font-size:0.86rem; font-weight:700; color:var(--muted);">Wähle die richtige Antwort — sofortiges Feedback auf Österreichisch!</span>
-      </div>
-      <div id="quizContainer"></div>
-      <div class="score-banner" id="scoreBanner">
-        <h3 style="font-family:'Playfair Display',serif; color:var(--primary); font-size:1.5rem; margin-bottom:6px;" id="scoreTitle">Ergebnis</h3>
-        <p id="scoreText" style="margin-bottom:14px;"></p>
-        <button class="btn btn-accent" onclick="switchMode('writePanel')">Weiter zur Schreib-Übung (3 Sätze) →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== WRITING PANEL (3 SENTENCES) ==================== -->
-  <section class="panel" id="writePanel">
-    <div class="lesson-card">
-      <div class="page-indicator">
-        <span class="page-badge">✍️ Aktivität 2</span>
-        <span style="font-size:0.86rem; font-weight:700; color:var(--muted);">Übersetze die 3 österreichischen Sätze ins Portugiesische</span>
-      </div>
-      <p style="margin-bottom:18px; color:var(--muted);">Keine Angst vor kleinen Tippfehlern! Schreib einfach aus dem Kopf, schau dir dann die Musterlösung an und schick mir deine Antworten per WhatsApp.</p>
-
-      <div class="write-box">
-        <label>1. 🇦🇹 „Guatn Morgn! Ois guat bei dir?“</label>
-        <input type="text" id="w1" placeholder="Schreib hier auf Portugiesisch..." />
-        <button class="btn btn-outline" style="padding:7px 14px; font-size:0.82rem;" onclick="toggleModel('m1')">👁️ Musterlösung anzeigen</button>
-        <div class="model-answer" id="m1">✅ Bom dia! Tudo bem?</div>
-      </div>
-
-      <div class="write-box">
-        <label>2. 🇦🇹 „Vüin Daunk! I bin aus Österreich.“</label>
-        <input type="text" id="w2" placeholder="Schreib hier auf Portugiesisch..." />
-        <button class="btn btn-outline" style="padding:7px 14px; font-size:0.82rem;" onclick="toggleModel('m2')">👁️ Musterlösung anzeigen</button>
-        <div class="model-answer" id="m2">✅ Muito obrigada! Eu sou da Áustria.</div>
-      </div>
-
-      <div class="write-box">
-        <label>3. 🇦🇹 „Gern gschegn! I hob di lieb, mei Schatz.“</label>
-        <input type="text" id="w3" placeholder="Schreib hier auf Portugiesisch..." />
-        <button class="btn btn-outline" style="padding:7px 14px; font-size:0.82rem;" onclick="toggleModel('m3')">👁️ Musterlösung anzeigen</button>
-        <div class="model-answer" id="m3">✅ De nada! Eu te amo, meu amor.</div>
-      </div>
-
-      <div style="text-align:right; margin-top:20px;">
-        <button class="btn btn-primary" onclick="copyAnswers()">📋 Antworten für Professor Alexandre kopieren</button>
-      </div>
-    </div>
-  </section>
-
+  <!-- Dynamic Lesson Workspace -->
+  <main class="workspace" id="workspace"></main>
 </div>
 
 <div class="toast" id="toast">Kopiert!</div>
 
 <script>
-  // Mode Switching
-  function switchMode(targetId) {
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
-    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === targetId));
-    window.scrollTo({ top: 180, behavior: 'smooth' });
-  }
-
-  // Lesson 4-Page Pagination
-  let currentPage = 1;
-  const totalPages = 4;
-
-  function changeLessonPage(dir) {
-    currentPage = Math.max(1, Math.min(totalPages, currentPage + dir));
-    document.querySelectorAll('.lesson-page').forEach((p, idx) => {
-      p.classList.toggle('active', idx + 1 === currentPage);
-    });
-    document.getElementById('pageCounter').textContent = `Seite ${currentPage} von ${totalPages}`;
-    document.getElementById('prevPageBtn').disabled = currentPage === 1;
-    document.getElementById('nextPageBtn').style.display = currentPage === totalPages ? 'none' : 'inline-block';
-    document.getElementById('goQuizBtn').style.display = currentPage === totalPages ? 'inline-block' : 'none';
-  }
-
-  // 10 Quiz Questions
-  const quizData = [
-    { q: '1. Was sagst du als Frau für „Danke“?', opts: ['Obrigado', 'Obrigada', 'De nada', 'Bom dia'], ans: 1, exp: 'Richtig! Frauen sagen immer Obrigada (mit -a).' },
-    { q: '2. Wie klingt „Bom dia“ in Brasilien wirklich?', opts: ['Bom dia (hart)', 'Bong dschia', 'Bom dja', 'Bum dia'], ans: 1, exp: 'Genau! D vor i wird in Brasilien weich wie „dschi“.' },
-    { q: '3. Was bedeutet „Tudo bem?“?', opts: ['Gute Nacht', 'Woher kommst du?', 'Ois guat? / Wie geht’s?', 'Auf Wiedersehen'], ans: 2, exp: 'Super! Tudo bem? ist die wichtigste Frage im Alltag.' },
-    { q: '4. Welches österreichische Wort passt am besten zu „Cafezinho“?', opts: ['Großer Kaffee', 'A Kaffetscherl', 'Kaltes Wasser', 'Ein Tee'], ans: 1, exp: 'Ja! Das liebe -inho funktioniert genau wie unser -erl/-al!' },
-    { q: '5. Wie spricht man das „L“ am Ende von „Brasil“ aus?', opts: ['Wie ein kurzes U (Brasiu)', 'Wie ein starkes L', 'Stumm', 'Wie ein R'], ans: 0, exp: 'Richtig! Ein L am Wortende klingt bei uns wie ein U.' },
-    { q: '6. Was sagst du am Abend oder vor dem Schlafengehen?', opts: ['Bom dia', 'Boa tarde', 'Boa noite', 'Oi'], ans: 2, exp: 'Boa noite! So wie „Guatn Obnd / Guade Nocht“.' },
-    { q: '7. Wie klingt das „R“ am Anfang von „Rio“?', opts: ['Stark gerollt', 'Weich wie ein H (Hio)', 'Wie ein W', 'Wie ein Sch'], ans: 1, exp: 'Perfekt! Das erste R klingt wie das H in Haus.' },
-    { q: '8. Was antwortest du auf „Obrigada“ (= Gern gschegn)?', opts: ['De nada!', 'Boa noite!', 'Desculpa!', 'Tudo bem?'], ans: 0, exp: 'De nada bedeutet wörtlich „nichts zu danken“ / Gern gschegn.' },
-    { q: '9. Was bedeutet „A bissal“ auf Portugiesisch?', opts: ['Muito', 'Pouquinho', 'Bom', 'Água'], ans: 1, exp: 'Genau! Pouquinho = a bissal!' },
-    { q: '10. Was bedeutet „Eu sou da Áustria“?', opts: ['Ich liebe Österreich', 'Ich wohne in Brasilien', 'I bin aus Österreich', 'Guten Morgen Österreich'], ans: 2, exp: 'Sehr gut! Eu sou da Áustria = I bin aus Österreich.' }
+  const lessons = [
+    {
+      day: 1,
+      title: 'Begrüßungen & Wie geht’s?',
+      grammar: 'Im brasilianischen Alltag klingen wir ganz locker und herzlich. <strong>D + i</strong> klingt weich wie „dschi“, und <strong>Obrigada</strong> (mit -a) sagst du als Frau immer!',
+      examples: [
+        ['Bom dia! Tudo bem?', 'Bong dschia! Tudu beng?', 'Guatn Morgn! Ois guat?'],
+        ['Boa noite!', 'Boa noitschi!', 'Guatn Obnd / Guade Nocht!'],
+        ['Muito obrigada!', 'Muitu obrigada!', 'Vüin Daunk!'],
+        ['Dormiu bem?', 'Durmiu beng?', 'Host guat gschlofn?']
+      ],
+      quiz: [
+        { q: 'Was sagst du als Frau für „Danke“?', opts: ['Obrigado', 'Obrigada', 'De nada', 'Oi'], ans: 1, exp: 'Frauen sagen immer Obrigada!' },
+        { q: 'Wie klingt „Bom dia“ in Brasilien?', opts: ['Bom dia (hart)', 'Bong dschia', 'Bum dja', 'Bo dia'], ans: 1, exp: 'D vor i wird weich wie „dschi“.' },
+        { q: 'Was bedeutet „Dormiu bem?“?', opts: ['Wo bist du?', 'Host guat gschlofn?', 'Hast du Hunger?', 'Gute Nacht'], ans: 1, exp: 'Super Satz für jeden Morgen!' },
+        { q: 'Was antwortest du auf „Obrigada“?', opts: ['De nada!', 'Boa tarde!', 'Desculpa!', 'Tudo bem?'], ans: 0, exp: 'De nada = Gern gschegn!' }
+      ],
+      writing: [
+        { prompt: 'Guatn Morgn! Host guat gschlofn?', ans: 'Bom dia! Dormiu bem?' },
+        { prompt: 'Ois guat bei dir? Vüin Daunk!', ans: 'Tudo bem? Muito obrigada!' },
+        { prompt: 'Guade Nocht, mei Schatz!', ans: 'Boa noite, meu amor!' }
+      ],
+      personal: 'Schreib eine kurze Begrüßung, so wie du mir morgens schreiben würdest!'
+    },
+    {
+      day: 2,
+      title: 'Ich bin (Eu sou vs. Eu estou)',
+      grammar: 'Wichtigster Unterschied im Portugiesischen: <strong>Eu sou</strong> = dauerhaft (Name, Herkunft, Beruf). <strong>Eu estou</strong> = gerade jetzt / Zustand (müde, glücklich, zu Hause).',
+      examples: [
+        ['Eu sou a Johanna.', 'Eu sou a Johanna.', 'I bin d’Johanna.'],
+        ['Eu sou da Áustria.', 'Eu sou da Austria.', 'I bin aus Österreich.'],
+        ['Estou cansada hoje.', 'Estou kansada oschi.', 'I bin heit miad.'],
+        ['Estou feliz!', 'Estou felis!', 'I bin glücklich!']
+      ],
+      quiz: [
+        { q: 'Welches Wort nutzt du für „I bin miad“ (Zustand jetzt)?', opts: ['Eu sou', 'Eu estou', 'Eu tenho', 'Eu vou'], ans: 1, exp: 'Müdigkeit ist vorübergehend → Estou!' },
+        { q: 'Wie sagst du „I bin aus Österreich“?', opts: ['Estou da Áustria', 'Eu sou da Áustria', 'Eu vou Áustria', 'Sou em Áustria'], ans: 1, exp: 'Herkunft ist dauerhaft → Eu sou!' },
+        { q: 'Was bedeutet „Estou em casa“?', opts: ['I bin dahoam', 'I geh ham', 'I bin krank', 'I hob Zeit'], ans: 0, exp: 'Em casa = zu Hause.' },
+        { q: 'Warum „cansada“ mit -a?', opts: ['Mehrzahl', 'Weil du eine Frau bist', 'Vergangenheit', 'Frage'], ans: 1, exp: 'Männer sagen cansado, Frauen cansada.' }
+      ],
+      writing: [
+        { prompt: 'I bin d’Johanna und i bin aus Österreich.', ans: 'Eu sou a Johanna e eu sou da Áustria.' },
+        { prompt: 'I bin heit a bissal miad.', ans: 'Hoje estou um pouco cansada.' },
+        { prompt: 'I bin dahoam und glücklich!', ans: 'Estou em casa e feliz!' }
+      ],
+      personal: 'Wie fühlst du dich gerade jetzt? (Starte mit „Hoje eu estou...“)'
+    },
+    {
+      day: 3,
+      title: 'Arbeit & Alltag',
+      grammar: 'Im Präsens für „ich“ enden fast alle Verben auf <strong>-o</strong>: trabalh<strong>o</strong> (ich arbeite), começ<strong>o</strong> (ich fange an), termin<strong>o</strong> (ich beende).',
+      examples: [
+        ['Hoje eu trabalho de casa.', 'Oschi eu traballju dschi kasa.', 'Heit oarbeit i vo dahoam.'],
+        ['Já terminei o trabalho.', 'Dscha terminej u traballju.', 'I bin schon fertig mit da Oarbeit.'],
+        ['Vou tomar um café.', 'Vou tomar ung kafé.', 'I trink iatz an Kaffee.'],
+        ['Estou ocupada agora.', 'Estou okupada agora.', 'I hob iatz viel z’tun.']
+      ],
+      quiz: [
+        { q: 'Auf welchen Buchstaben enden „ich“-Verben im Präsens meistens?', opts: ['-a', '-o', '-e', '-i'], ans: 1, exp: 'Eu trabalho, eu falo, eu tomo!' },
+        { q: 'Was bedeutet „Já terminei“?', opts: ['I fong on', 'I bin schon fertig', 'I bin miad', 'I hob Hunger'], ans: 1, exp: 'Já = schon, terminei = ich habe beendet.' },
+        { q: 'Wie sagt man „Homeoffice“ / von zu Hause arbeiten?', opts: ['Trabalho na rua', 'Trabalho de casa', 'Trabalho no sol', 'Trabalho bom'], ans: 1, exp: 'Trabalho de casa = arbeite von daheim.' },
+        { q: 'Was heißt „agora“?', opts: ['Morgen', 'Gestern', 'Iatz (jetzt)', 'Später'], ans: 2, exp: 'Agora = jetzt!' }
+      ],
+      writing: [
+        { prompt: 'Heit oarbeit i vo dahoam.', ans: 'Hoje eu trabalho de casa.' },
+        { prompt: 'I bin schon fertig mit da Oarbeit!', ans: 'Já terminei o trabalho!' },
+        { prompt: 'I hob iatz viel z’tun.', ans: 'Estou ocupada agora.' }
+      ],
+      personal: 'Schreib 1 Satz über deinen Arbeitstag heute!'
+    },
+    {
+      day: 4,
+      title: 'Wollen & Bitten (Quero / Pode)',
+      grammar: 'Um etwas zu wünschen, sagst du einfach <strong>Eu quero...</strong> (ich möchte/will) — und für höfliche Bitten <strong>Por favor</strong> (bitte) oder <strong>Pode...</strong> (kannst du...).',
+      examples: [
+        ['Eu quero água, por favor.', 'Eu keru agua, por favor.', 'I hätt gern a Wossa, bitte.'],
+        ['Quero falar com você.', 'Keru falar kong wossê.', 'I wü mit dir redn.'],
+        ['Você quer ligar?', 'Wossê ker ligar?', 'Wüst telefoniern?'],
+        ['Pode repetir, por favor?', 'Podschi hepetschir?', 'Kaunst des bitte wiedaholn?']
+      ],
+      quiz: [
+        { q: 'Wie sagst du „I wü / I möcht“?', opts: ['Eu sou', 'Eu quero', 'Eu estou', 'Eu vou'], ans: 1, exp: 'Quero = ich will/möchte.' },
+        { q: 'Was bedeutet „Pode repetir?“?', opts: ['Kaunst wiedaholn?', 'Bist du müde?', 'Wo ist das Wasser?', 'Alles gut?'], ans: 0, exp: 'Super praktisch für deinen Portugiesisch-Kurs!' },
+        { q: 'Wie heißt „Wasser“?', opts: ['Café', 'Leite', 'Água', 'Pão'], ans: 2, exp: 'Água = Wossa!' },
+        { q: 'Was bedeutet „ligar“ in „Você quer ligar?“?', opts: ['Kochen', 'Anrufen', 'Schlafen', 'Arbeiten'], ans: 1, exp: 'Ligar = anrufen!' }
+      ],
+      writing: [
+        { prompt: 'I hätt gern an Kaffee, bitte.', ans: 'Eu quero um café, por favor.' },
+        { prompt: 'I wü mit dir redn.', ans: 'Quero falar com você.' },
+        { prompt: 'Wüst du telefoniern?', ans: 'Você quer ligar?' }
+      ],
+      personal: 'Was möchtest du heute noch machen? (Starte mit „Hoje eu quero...“)'
+    },
+    {
+      day: 5,
+      title: 'Einfache Alltagsfragen',
+      grammar: 'Fragen im Portugiesischen sind super leicht: Du brauchst die Wortstellung gar nicht umdrehen — nur deine Stimme am Ende anheben (<strong>?</strong>)!',
+      examples: [
+        ['Onde você está?', 'Ondschi wossê está?', 'Wo bist du?'],
+        ['O que você está fazendo?', 'U ki wossê está fasendu?', 'Wos duast grod?'],
+        ['Como foi seu dia?', 'Komu foi seu dschia?', 'Wia wor dei Tog?'],
+        ['Que horas são aí?', 'Ki oras sãu aí?', 'Wia spät is bei dir?']
+      ],
+      quiz: [
+        { q: 'Was bedeutet „Onde você está?“?', opts: ['Wie spät ist es?', 'Wo bist du?', 'Wie war dein Tag?', 'Wer bist du?'], ans: 1, exp: 'Onde = wo!' },
+        { q: 'Wie fragst du „Wia wor dei Tog?“?', opts: ['Como foi seu dia?', 'Bom dia!', 'Tudo bem?', 'Que horas são?'], ans: 0, exp: 'Perfekte Frage für unseren Video-Call!' },
+        { q: 'Was heißt „O que você está fazendo?“?', opts: ['Was isst du?', 'Wos duast grod?', 'Wo arbeitest du?', 'Wann schläfst du?'], ans: 1, exp: 'Fazendo = am Machen.' },
+        { q: 'Braucht man für Fragen eine spezielle Wortstellung?', opts: ['Ja, immer umdrehen', 'Nein, einfach Fragezeichen/Tonfall'], ans: 1, exp: 'Richtig! Im Alltag bleibt die Satzstellung gleich.' }
+      ],
+      writing: [
+        { prompt: 'Wia wor dei Tog?', ans: 'Como foi seu dia?' },
+        { prompt: 'Wos duast grod?', ans: 'O que você está fazendo?' },
+        { prompt: 'Wo bist du?', ans: 'Onde você está?' }
+      ],
+      personal: 'Stell mir 1 Frage auf Portugiesisch für heute Abend!'
+    },
+    {
+      day: 6,
+      title: 'Essen, Hunger & Küche',
+      grammar: 'Im Deutschen sagt man „Ich <em>habe</em> Hunger“, im Portugiesischen „Ich bin <strong>mit</strong> Hunger“ → <strong>Estou com fome</strong> (und für Durst: <strong>Estou com sede</strong>)!',
+      examples: [
+        ['Estou com fome.', 'Estou kong fomi.', 'I hob Hunger.'],
+        ['Estou com sede.', 'Estou kong sedshi.', 'I hob Durscht.'],
+        ['Vou cozinhar agora.', 'Vou kosinhjar agora.', 'I koch iatz wos.'],
+        ['Está muito gostoso!', 'Está muitu gostosu!', 'Des schmeckt voi guat!']
+      ],
+      quiz: [
+        { q: 'Wie sagt man „I hob Hunger“?', opts: ['Estou fome', 'Estou com fome', 'Eu sou fome', 'Quero fome'], ans: 1, exp: 'Immer mit „com“ (mit)!' },
+        { q: 'Was bedeutet „Estou com sede“?', opts: ['I hob Hunger', 'I hob Durscht', 'I bin miad', 'I bin kalt'], ans: 1, exp: 'Sede = Durst!' },
+        { q: 'Was heißt „cozinhar“?', opts: ['Putzen', 'Kochen', 'Einkaufen', 'Schlafen'], ans: 1, exp: 'Cozinhar = kochen.' },
+        { q: 'Wie lobst du leckeres Essen?', opts: ['Está muito gostoso!', 'Estou cansada!', 'Bom dia!', 'Desculpa!'], ans: 0, exp: 'Gostoso = lecker / guat!' }
+      ],
+      writing: [
+        { prompt: 'I hob Hunger und Durscht.', ans: 'Estou com fome e com sede.' },
+        { prompt: 'I koch iatz wos.', ans: 'Vou cozinhar agora.' },
+        { prompt: 'Des schmeckt voi guat!', ans: 'Está muito gostoso!' }
+      ],
+      personal: 'Was isst oder kochst du heute? („Hoje eu vou comer...“)'
+    },
+    {
+      day: 7,
+      title: 'Mögen & Nicht mögen (Gosto de)',
+      grammar: 'Nach <strong>gosto</strong> (ich mag) kommt im Portugiesischen immer das kleine Wort <strong>de</strong>! Für „nicht“ setzt du einfach <strong>não</strong> direkt vor das Verb.',
+      examples: [
+        ['Eu gosto de café.', 'Eu gostu dschi kafé.', 'I mog Kaffee.'],
+        ['Eu amo chocolate!', 'Eu amu schokolatschi!', 'I lieb Schokolad!'],
+        ['Não gosto de frio.', 'Nãu gostu dschi friu.', 'I mog koa Kältn.'],
+        ['Eu gosto muito de você.', 'Eu gostu muitu dschi wossê.', 'I mog di voi gern.']
+      ],
+      quiz: [
+        { q: 'Welches Wort gehört nach „Eu gosto...“?', opts: ['de', 'em', 'por', 'para'], ans: 0, exp: 'Immer „gosto de“!' },
+        { q: 'Wo steht „não“ (nicht) im Satz?', opts: ['Ganz am Ende', 'Direkt vor dem Verb', 'Immer nach dem Verb'], ans: 1, exp: 'Não gosto = ich mag nicht.' },
+        { q: 'Was bedeutet „frio“?', opts: ['Warm', 'Kältn / kalt', 'Regen', 'Sonne'], ans: 1, exp: 'Frio = kalt.' },
+        { q: 'Wie klingt „Eu não gosto“?', opts: ['Eu nãu gostu', 'Eu nan goste', 'Eu nao gosti'], ans: 0, exp: 'Mit nasalem ão!' }
+      ],
+      writing: [
+        { prompt: 'I mog Kaffee.', ans: 'Eu gosto de café.' },
+        { prompt: 'I mog koa Kältn.', ans: 'Não gosto de frio.' },
+        { prompt: 'I mog di voi gern!', ans: 'Eu gosto muito de você!' }
+      ],
+      personal: 'Nenne 1 Sache, die du magst („Eu gosto de...“) und 1 die du nicht magst („Não gosto de...“).'
+    },
+    {
+      day: 8,
+      title: 'Pläne & Zeit (Hoje / Amanhã)',
+      grammar: 'Für die Zukunft im Alltag brauchst du keine komplizierte Konjugation! Nimm einfach <strong>Eu vou + Verb</strong> (ich werde / ich gehe): <em>Eu vou dormir</em> = ich gehe schlafen.',
+      examples: [
+        ['Hoje à noite vamos falar.', 'Oschi a noitschi wamus falar.', 'Heit auf Nocht red ma.'],
+        ['Amanhã eu acordo cedo.', 'Amanhã eu akordu sedu.', 'Morgn steh i früh auf.'],
+        ['Mais tarde eu te mando mensagem.', 'Mais tardschi...', 'Späta schreib i dir.'],
+        ['Eu vou descansar.', 'Eu vou deskansar.', 'I ruh mi iatz aus.']
+      ],
+      quiz: [
+        { q: 'Wie bildest du die einfache Zukunft im Alltag?', opts: ['Eu sou + Verb', 'Eu vou + Verb', 'Eu gosto + Verb'], ans: 1, exp: 'Super leicht: Eu vou + Verb!' },
+        { q: 'Was bedeutet „Amanhã“?', opts: ['Heute', 'Gestern', 'Morgn', 'Später'], ans: 2, exp: 'Amanhã = morgen!' },
+        { q: 'Was heißt „descansar“?', opts: ['Arbeiten', 'Rasten / Ausruhen', 'Laufen', 'Lernen'], ans: 1, exp: 'Vou descansar = ich ruh mich aus.' },
+        { q: 'Was bedeutet „Mais tarde“?', opts: ['Früh', 'Späta (später)', 'Jetzt', 'Immer'], ans: 1, exp: 'Mais tarde = später.' }
+      ],
+      writing: [
+        { prompt: 'I ruh mi iatz aus.', ans: 'Eu vou descansar agora.' },
+        { prompt: 'Morgn steh i früh auf.', ans: 'Amanhã eu acordo cedo.' },
+        { prompt: 'Späta schreib i dir.', ans: 'Mais tarde eu te mando mensagem.' }
+      ],
+      personal: 'Was machst du morgen? (Starte mit „Amanhã eu vou...“)'
+    },
+    {
+      day: 9,
+      title: 'Liebe & Video-Call Sätze',
+      grammar: 'Das berühmteste brasilianische Gefühl heißt <strong>saudade</strong> (das liebevolle Vermissen). Man sagt nicht „ich habe saudade“, sondern <strong>Estou com saudade</strong>!',
+      examples: [
+        ['Estou com saudade!', 'Estou kong saudadschi!', 'I vermiss di so!'],
+        ['Dorme bem, meu amor.', 'Dormi beng, meu amor.', 'Schlof guat, mei Schatz.'],
+        ['Que horas podemos ligar?', 'Ki oras podemus ligar?', 'Wann kenna ma telefoniern?'],
+        ['Eu te amo muito!', 'Eu tschi amu muitu!', 'I hob di voi lieb!']
+      ],
+      quiz: [
+        { q: 'Wie sagst du „I vermiss di“?', opts: ['Eu sou saudade', 'Estou com saudade', 'Vou saudade'], ans: 1, exp: 'Genau wie bei Hunger: estou com!' },
+        { q: 'Was bedeutet „Dorme bem“?', opts: ['Guten Morgen', 'Schlof guat', 'Bis später', 'Alles gut'], ans: 1, exp: 'Perfekt vor dem Einschlafen.' },
+        { q: 'Wie klingt „te“ in „Eu te amo“ in Brasilien?', opts: ['te (hart)', 'tschi', 'to'], ans: 1, exp: 'T vor e/i wird weich wie „tschi“!' },
+        { q: 'Was heißt „ligar“?', opts: ['Schreiben', 'Telefoniern / Anrufen', 'Kochen'], ans: 1, exp: 'Ligar = anrufen.' }
+      ],
+      writing: [
+        { prompt: 'I vermiss di so!', ans: 'Estou com saudade!' },
+        { prompt: 'Schlof guat, mei Schatz!', ans: 'Dorme bem, meu amor!' },
+        { prompt: 'Wann kenna ma telefoniern?', ans: 'Que horas podemos ligar?' }
+      ],
+      personal: 'Schreib mir 1 süßen Satz auf Portugiesisch für unseren nächsten Video-Call!'
+    },
+    {
+      day: 10,
+      title: 'Mini-Gespräch (Finale! 🎉)',
+      grammar: 'Du hast es bis Tag 10 geschafft, meine Liebe! Jetzt kombinierst du alles, was du gelernt hast, in einem ganz echten kleinen Alltags-Gespräch mit mir.',
+      examples: [
+        ['Oi meu amor, tudo bem?', 'Oj meu amor, tudu beng?', 'Hi mei Schatz, ois guat?'],
+        ['Hoje trabalhei muito e estou cansada.', '...', 'Heit hob i viel goarbeitet und bin miad.'],
+        ['Estou com fome e com saudade.', '...', 'I hob Hunger und vermiss di.'],
+        ['Mais tarde vamos ligar! Te amo!', '...', 'Späta telefonier ma! I lieb di!']
+      ],
+      quiz: [
+        { q: 'Wie sagst du „I hob heit viel goarbeitet“?', opts: ['Hoje trabalhei muito', 'Hoje quero muito', 'Estou com muito'], ans: 0, exp: 'Trabalhei = ich habe gearbeitet.' },
+        { q: 'Welche Kombination bedeutet „I hob Hunger und vermiss di“?', opts: ['Estou com fome e com saudade', 'Sou fome e saudade', 'Quero fome e saudade'], ans: 0, exp: 'Beides mit „estou com“!' },
+        { q: 'Wie beendest du ein liebes Gespräch?', opts: ['Dorme bem, eu te amo!', 'Onde você está?', 'Com licença!'], ans: 0, exp: 'Perfekt für Tag 10!' },
+        { q: 'Bist du bereit für deinen nächsten Video-Call auf Portugiesisch?', opts: ['Sim, com certeza! ❤️', 'Vamos tentar! 🇧🇷'], ans: 0, exp: 'Ich bin so stolz auf dich, meine Liebe! ❤️' }
+      ],
+      writing: [
+        { prompt: 'Hi mei Schatz! Ois guat?', ans: 'Oi meu amor! Tudo bem?' },
+        { prompt: 'I bin heit miad, owa glücklich.', ans: 'Hoje estou cansada, mas feliz.' },
+        { prompt: 'I vermiss di und hob di lieb!', ans: 'Estou com saudade e eu te amo!' }
+      ],
+      personal: 'Schreib eine kleine Mini-Nachricht (3–4 Sätze) komplett auf Portugiesisch an Alex! ❤️'
+    }
   ];
 
-  let answered = 0;
-  let score = 0;
-  const quizContainer = document.getElementById('quizContainer');
+  let activeDay = 1;
+  let completedDays = JSON.parse(localStorage.getItem('johannaCourseDone')) || [];
 
-  quizData.forEach((item, qi) => {
-    const div = document.createElement('div');
-    div.className = 'quiz-item';
-    div.innerHTML = `<div class="quiz-q">${item.q}</div><div class="options-grid"></div><div class="feedback" id="fb_${qi}"></div>`;
-    const grid = div.querySelector('.options-grid');
+  const daysGrid = document.getElementById('daysGrid');
+  const workspace = document.getElementById('workspace');
 
-    item.opts.forEach((opt, oi) => {
+  function updateProgress() {
+    const count = completedDays.length;
+    document.getElementById('progressFill').style.width = `${count * 10}%`;
+    document.getElementById('progressLabel').textContent = `${count} / 10 Tage`;
+  }
+
+  function renderDaysGrid() {
+    daysGrid.innerHTML = '';
+    lessons.forEach(l => {
+      const isDone = completedDays.includes(l.day);
       const btn = document.createElement('button');
-      btn.className = 'opt-btn';
-      btn.textContent = opt;
+      btn.className = `day-btn ${l.day === activeDay ? 'active' : ''} ${isDone ? 'done' : ''}`;
+      btn.innerHTML = `<strong>Tag ${l.day} ${isDone ? '✅' : ''}</strong><span>${l.title}</span>`;
       btn.onclick = () => {
-        if (div.dataset.done) return;
-        div.dataset.done = '1';
-        answered++;
-        const fb = document.getElementById(`fb_${qi}`);
-        fb.classList.add('show');
-        if (oi === item.ans) {
-          btn.classList.add('correct');
-          score++;
-          fb.style.color = 'var(--success)';
-          fb.textContent = '✅ ' + item.exp;
-        } else {
-          btn.classList.add('wrong');
-          grid.children[item.ans].classList.add('correct');
-          fb.style.color = 'var(--error)';
-          fb.textContent = '❌ Fast! ' + item.exp;
-        }
-        if (answered === quizData.length) {
-          const banner = document.getElementById('scoreBanner');
-          banner.classList.add('show');
-          document.getElementById('scoreTitle').textContent = `Bravo! ${score} / 10 richtig! 🎉`;
-          document.getElementById('scoreText').textContent = score >= 8
-            ? 'Wahnsinn, meine Liebe! Du bist schon fast eine echte Brasilianerin! ❤️'
-            : 'Super gemacht für Tag 1! Probier jetzt noch die 3 kleinen Schreib-Sätze.';
-        }
+        activeDay = l.day;
+        renderDaysGrid();
+        renderLesson();
       };
-      grid.appendChild(btn);
-    });
-    quizContainer.appendChild(div);
-  });
-
-  function toggleModel(id) {
-    document.getElementById(id).classList.toggle('show');
-  }
-
-  function copyAnswers() {
-    const a1 = document.getElementById('w1').value.trim() || '(leer)';
-    const a2 = document.getElementById('w2').value.trim() || '(leer)';
-    const a3 = document.getElementById('w3').value.trim() || '(leer)';
-    const msg = `🇦🇹 Tag 1 — Meine Antworten für Professor Alexandre 🇧🇷\n\nQuiz: ${score}/10 richtig\n\n1. ${a1}\n2. ${a2}\n3. ${a3}`;
-    navigator.clipboard.writeText(msg).then(() => {
-      const t = document.getElementById('toast');
-      t.textContent = 'Kopiert! Jetzt einfach auf WhatsApp schicken ❤️';
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
+      daysGrid.appendChild(btn);
     });
   }
+
+  function renderLesson() {
+    const l = lessons.find(x => x.day === activeDay);
+    const isDone = completedDays.includes(l.day);
+
+    let examplesHtml = l.examples.map(e => `
+      <tr>
+        <td><strong>${e[0]}</strong></td>
+        <td><span class="sound">${e[1]}</span></td>
+        <td>${e[2]}</td>
+      </tr>
+    `).join('');
+
+    let quizHtml = l.quiz.map((q, qi) => `
+      <div class="quiz-item" id="qi_${l.day}_${qi}">
+        <div class="quiz-q">${qi + 1}. ${q.q}</div>
+        <div class="opts-grid">
+          ${q.opts.map((o, oi) => `<button class="opt-btn" onclick="checkQuiz(${l.day}, ${qi}, ${oi}, this)">${o}</button>`).join('')}
+        </div>
+        <div class="fb" id="fb_${l.day}_${qi}"></div>
+      </div>
+    `).join('');
+
+    let writeHtml = l.writing.map((w, wi) => `
+      <div class="write-item">
+        <label>${wi + 1}. 🇦🇹 „${w.prompt}“</label>
+        <input type="text" id="w_${l.day}_${wi}" placeholder="Auf Portugiesisch schreiben (oder auf Papier!)..." />
+        <button class="btn-mini" onclick="document.getElementById('m_${l.day}_${wi}').classList.toggle('show')">👁️ Lösung zeigen</button>
+        <div class="model-ans" id="m_${l.day}_${wi}">✅ ${w.ans}</div>
+      </div>
+    `).join('');
+
+    workspace.innerHTML = `
+      <div class="lesson-header">
+        <div>
+          <span class="day-tag">Tag ${l.day} von 10 • Alltags-Portugiesisch</span>
+          <h2>${l.title}</h2>
+        </div>
+        <button class="btn ${isDone ? 'btn-done' : 'btn-outline'}" onclick="toggleDone(${l.day})">
+          ${isDone ? '✅ Tag abgeschlossen!' : '☐ Als erledigt markieren'}
+        </button>
+      </div>
+
+      <!-- STEP 1: SHORT GRAMMAR -->
+      <div class="step-box grammar">
+        <div class="step-title">💡 1. Kurze Grammatik (auf Österreichisch)</div>
+        <p class="grammar-text">${l.grammar}</p>
+        <table class="examples-table">
+          <thead>
+            <tr>
+              <th>🇧🇷 Portugiesisch</th>
+              <th>🗣️ Aussprache</th>
+              <th>🇦🇹 Österreichisch</th>
+            </tr>
+          </thead>
+          <tbody>${examplesHtml}</tbody>
+        </table>
+      </div>
+
+      <!-- STEP 2: QUIZ -->
+      <div class="step-box">
+        <div class="step-title">🧩 2. Schnelles Quiz</div>
+        ${quizHtml}
+      </div>
+
+      <!-- STEP 3: WRITING -->
+      <div class="step-box">
+        <div class="step-title">✍️ 3. Schreib-Praxis (im Feld oder auf Papier!)</div>
+        ${writeHtml}
+        <div class="write-item">
+          <label>🌟 Persönliche Frage: ${l.personal}</label>
+          <textarea id="wp_${l.day}" rows="2" placeholder="Deine eigene Antwort auf Portugiesisch..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-outline" onclick="navDay(-1)" ${l.day === 1 ? 'disabled' : ''}>← Vorheriger Tag</button>
+        <button class="btn btn-accent" onclick="copyDayAnswers(${l.day})">📋 Antworten für Alex kopieren</button>
+        <button class="btn btn-primary" onclick="navDay(1)" ${l.day === 10 ? 'disabled' : ''}>Nächster Tag →</button>
+      </div>
+    `;
+  }
+
+  function checkQuiz(day, qi, oi, btn) {
+    const q = lessons.find(x => x.day === day).quiz[qi];
+    const container = document.getElementById(`qi_${day}_${qi}`);
+    if (container.dataset.done) return;
+    container.dataset.done = '1';
+
+    const fb = document.getElementById(`fb_${day}_${qi}`);
+    fb.classList.add('show');
+    const btns = container.querySelectorAll('.opt-btn');
+
+    if (oi === q.ans) {
+      btn.classList.add('correct');
+      fb.style.color = 'var(--success)';
+      fb.textContent = '✅ ' + q.exp;
+    } else {
+      btn.classList.add('wrong');
+      btns[q.ans].classList.add('correct');
+      fb.style.color = 'var(--error)';
+      fb.textContent = '❌ Fast! ' + q.exp;
+    }
+  }
+
+  function toggleDone(day) {
+    if (completedDays.includes(day)) {
+      completedDays = completedDays.filter(d => d !== day);
+    } else {
+      completedDays.push(day);
+      showToast(`Tag ${day} erledigt! Super gemacht! 🎉`);
+    }
+    localStorage.setItem('johannaCourseDone', JSON.stringify(completedDays));
+    updateProgress();
+    renderDaysGrid();
+    renderLesson();
+  }
+
+  function navDay(dir) {
+    const next = activeDay + dir;
+    if (next >= 1 && next <= 10) {
+      activeDay = next;
+      renderDaysGrid();
+      renderLesson();
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+  }
+
+  function copyDayAnswers(day) {
+    const l = lessons.find(x => x.day === day);
+    let txt = `🇦🇹 Tag ${day}: ${l.title} — Meine Antworten 🇧🇷\n\n`;
+    l.writing.forEach((w, i) => {
+      const val = document.getElementById(`w_${day}_${i}`).value.trim() || '(auf Papier / offen)';
+      txt += `${i + 1}. ${val}\n`;
+    });
+    const pVal = document.getElementById(`wp_${day}`).value.trim();
+    if (pVal) txt += `\n🌟 Meine Antwort: ${pVal}`;
+
+    navigator.clipboard.writeText(txt).then(() => {
+      showToast('Kopiert! Jetzt einfach auf WhatsApp schicken ❤️');
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  updateProgress();
+  renderDaysGrid();
+  renderLesson();
 </script>
 </body>
 </html>
